@@ -23,13 +23,16 @@
 }
 
 :root {
-	--pink: #f5b6cb;
+	--page: #14294f;
+	--on-page: #ffffff;
+	--on-page-soft: #c5d3ec;
 	--paper: #ffffff;
 	--print: #000000;
 	--faded: #575757;
-	--plum: #5c1f38;
-	--edge: #008a3e;
-	--marker: #ffe45c;
+	--edge: #ffc72c;
+	--marker: #ffe08a;
+	--hover: #edf2fb;
+	--focus: var(--print);
 	--row: 4.5rem;
 	--code-font: "Archivo Code", "Arial Black", "Helvetica Neue", sans-serif;
 	--text-font: "Archivo Text", "Arial Narrow", "Helvetica Neue", sans-serif;
@@ -41,7 +44,7 @@
 
 body {
 	margin: 0;
-	background: var(--pink);
+	background: var(--page);
 	color: var(--print);
 	font: 400 1rem/1.4 var(--text-font);
 }
@@ -63,7 +66,7 @@ button {
 }
 
 :focus-visible {
-	outline: 3px solid var(--print);
+	outline: 3px solid var(--focus);
 	outline-offset: 3px;
 }
 
@@ -83,6 +86,7 @@ mark {
 }
 
 .desk {
+	--focus: var(--edge);
 	position: sticky;
 	top: 0;
 	align-self: start;
@@ -91,6 +95,7 @@ mark {
 	height: 100vh;
 	padding: 2rem clamp(1.5rem, 3vw, 3rem);
 	overflow-y: auto;
+	color: var(--on-page);
 }
 
 .title {
@@ -103,6 +108,7 @@ mark {
 }
 
 .logo {
+	color: var(--edge);
 	flex: none;
 	width: 3rem;
 	height: 3rem;
@@ -119,6 +125,7 @@ mark {
 	border: 3px solid var(--print);
 	border-radius: 0.375rem;
 	background: var(--paper);
+	color: var(--print);
 	font-size: 1.375rem;
 }
 
@@ -128,7 +135,6 @@ mark {
 }
 
 .searchInput:focus-visible {
-	outline-color: var(--edge);
 	outline-offset: 0;
 }
 
@@ -138,12 +144,14 @@ mark {
 	padding: 0 1rem;
 	border: 0;
 	background: none;
+	color: var(--print);
 	font-weight: 700;
 	text-decoration: underline;
 	text-underline-offset: 0.2em;
 }
 
 .clearButton:focus-visible {
+	outline-color: var(--print);
 	outline-offset: -4px;
 }
 
@@ -153,7 +161,7 @@ mark {
 	justify-content: space-between;
 	gap: 0.25rem 1rem;
 	margin-block: 0.75rem 1.25rem;
-	color: var(--plum);
+	color: var(--on-page-soft);
 }
 
 .downloadButton {
@@ -165,7 +173,7 @@ mark {
 }
 
 .downloadButton:hover {
-	color: var(--print);
+	color: var(--on-page);
 }
 
 .downloadButton:disabled {
@@ -174,11 +182,13 @@ mark {
 }
 
 .tag {
+	--focus: var(--print);
 	container-type: inline-size;
 	margin-block: auto;
 	padding: 1.25rem 2.5rem 1.5rem;
 	border-radius: 0.75rem;
 	background: linear-gradient(90deg, var(--edge) 0.875rem, var(--paper) 0.875rem calc(100% - 0.875rem), var(--edge) calc(100% - 0.875rem));
+	color: var(--print);
 }
 
 .tagCode {
@@ -267,7 +277,7 @@ mark {
 }
 
 .row:hover {
-	background: #fdeaf0;
+	background: var(--hover);
 }
 
 .row:focus-visible {
@@ -342,10 +352,6 @@ mark {
 	font-weight: 700;
 }
 
-.topButton:focus-visible {
-	outline-color: var(--edge);
-}
-
 @media (max-width: 56rem) {
 	:root {
 		--row: 5.25rem;
@@ -369,7 +375,7 @@ mark {
 		top: 0;
 		margin: 0;
 		padding: 0.75rem 1rem;
-		background: var(--pink);
+		background: var(--page);
 	}
 
 	.clearButton {
